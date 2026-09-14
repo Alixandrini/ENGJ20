@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Aula 4 - Automatizando Cálculos Topográficos com Laços – ENGJ20</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ENGJ20</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Programa</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bloco-1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bloco 1</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-1">    
+        <li>
+    <a class="dropdown-item" href="../logica_programacao_aula1.html">
+ <span class="dropdown-text">Aula 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../estruturas_dados_cartografia_aula2.html">
+ <span class="dropdown-text">Aula 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 3/aula_listas_python_cartografia_aula3.html">
+ <span class="dropdown-text">Aula 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 4/aula4.html">
+ <span class="dropdown-text">Aula 4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 5/Aula5.html">
+ <span class="dropdown-text">Aula 5</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 6/aula6.html">
+ <span class="dropdown-text">Aula 6</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 7/Aula7.html">
+ <span class="dropdown-text">Aula 7</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 8/Aula8_Laboratorio_Consolidacao.html">
+ <span class="dropdown-text">Aula 8</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bloco-2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bloco 2</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-2">    
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 9</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 10</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 11</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 12</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bloco-3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bloco 3</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-3">    
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 13</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 14</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 15</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Aula 4 - Automatizando Cálculos Topográficos com Laços</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../logo_labfsr.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../logo_labfsr.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Programa do Curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../logica_programacao_aula1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula 1 - Lógica de Programação</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../estruturas_dados_cartografia_aula2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula 2 - Estruturas Básicas</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Aula 3/Aula_3_aplicando_listas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula 3 - Utilizando Listas</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#lógica-de-programação-com-python" id="toc-lógica-de-programação-com-python" class="nav-link active" data-scroll-target="#lógica-de-programação-com-python">🗺️ Lógica de Programação com Python</a>
+  <ul class="collapse">
+  <li><a href="#aplicada-à-engenharia-cartográfica" id="toc-aplicada-à-engenharia-cartográfica" class="nav-link" data-scroll-target="#aplicada-à-engenharia-cartográfica">Aplicada à Engenharia Cartográfica</a>
+  <ul class="collapse">
+  <li><a href="#aula-4-laços-de-repetição-for-while-e-lógica-iterativa" id="toc-aula-4-laços-de-repetição-for-while-e-lógica-iterativa" class="nav-link" data-scroll-target="#aula-4-laços-de-repetição-for-while-e-lógica-iterativa">Aula 4: Laços de Repetição (<code>for</code> / <code>while</code>) e Lógica Iterativa</a></li>
+  <li><a href="#contexto-desta-aula" id="toc-contexto-desta-aula" class="nav-link" data-scroll-target="#contexto-desta-aula">Contexto desta Aula</a></li>
+  <li><a href="#objetivos" id="toc-objetivos" class="nav-link" data-scroll-target="#objetivos">Objetivos:</a></li>
+  </ul></li>
+  <li><a href="#bloco-1-laço-for-percorrendo-coleções" id="toc-bloco-1-laço-for-percorrendo-coleções" class="nav-link" data-scroll-target="#bloco-1-laço-for-percorrendo-coleções">🔁 BLOCO 1 — Laço <code>for</code>: Percorrendo Coleções</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-30-min" id="toc-tempo-estimado-30-min" class="nav-link" data-scroll-target="#tempo-estimado-30-min">⏱️ Tempo estimado: 30 min</a></li>
+  <li><a href="#sintaxe" id="toc-sintaxe" class="nav-link" data-scroll-target="#sintaxe">Sintaxe:</a></li>
+  </ul></li>
+  <li><a href="#bloco-2-contadores-e-acumuladores-dentro-de-laços" id="toc-bloco-2-contadores-e-acumuladores-dentro-de-laços" class="nav-link" data-scroll-target="#bloco-2-contadores-e-acumuladores-dentro-de-laços">➕ BLOCO 2 — Contadores e Acumuladores dentro de Laços</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-35-min" id="toc-tempo-estimado-35-min" class="nav-link" data-scroll-target="#tempo-estimado-35-min">⏱️ Tempo estimado: 35 min</a></li>
+  </ul></li>
+  <li><a href="#bloco-3-introdução-breve-a-estruturas-condicionais-if" id="toc-bloco-3-introdução-breve-a-estruturas-condicionais-if" class="nav-link" data-scroll-target="#bloco-3-introdução-breve-a-estruturas-condicionais-if">🔀 BLOCO 3 — Introdução Breve a Estruturas Condicionais (<code>if</code>)</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-15-min" id="toc-tempo-estimado-15-min" class="nav-link" data-scroll-target="#tempo-estimado-15-min">⏱️ Tempo estimado: 15 min</a></li>
+  <li><a href="#sintaxe-básica" id="toc-sintaxe-básica" class="nav-link" data-scroll-target="#sintaxe-básica">Sintaxe Básica:</a></li>
+  </ul></li>
+  <li><a href="#bloco-4-aplicação-cartográfica-final-integrada" id="toc-bloco-4-aplicação-cartográfica-final-integrada" class="nav-link" data-scroll-target="#bloco-4-aplicação-cartográfica-final-integrada">🏆 BLOCO 4 — Aplicação Cartográfica Final Integrada</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-25-min" id="toc-tempo-estimado-25-min" class="nav-link" data-scroll-target="#tempo-estimado-25-min">⏱️ Tempo estimado: 25 min</a></li>
+  </ul></li>
+  <li><a href="#por-que-o-zip-é-superior-ao-acesso-por-índice" id="toc-por-que-o-zip-é-superior-ao-acesso-por-índice" class="nav-link" data-scroll-target="#por-que-o-zip-é-superior-ao-acesso-por-índice">Por que o zip() é superior ao acesso por índice?</a></li>
+  <li><a href="#resumo-e-próximos-passos" id="toc-resumo-e-próximos-passos" class="nav-link" data-scroll-target="#resumo-e-próximos-passos">📋 Resumo e Próximos Passos</a>
+  <ul class="collapse">
+  <li><a href="#próxima-aula" id="toc-próxima-aula" class="nav-link" data-scroll-target="#próxima-aula">Próxima Aula:</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Aula 4 - Automatizando Cálculos Topográficos com Laços</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Python</div>
+    <div class="quarto-category">Básico</div>
+    <div class="quarto-category">Repetição</div>
+    <div class="quarto-category">CEAC</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="lógica-de-programação-com-python" class="level1">
+<h1>🗺️ Lógica de Programação com Python</h1>
+<section id="aplicada-à-engenharia-cartográfica" class="level2">
+<h2 class="anchored" data-anchor-id="aplicada-à-engenharia-cartográfica">Aplicada à Engenharia Cartográfica</h2>
+<section id="aula-4-laços-de-repetição-for-while-e-lógica-iterativa" class="level3">
+<h3 class="anchored" data-anchor-id="aula-4-laços-de-repetição-for-while-e-lógica-iterativa">Aula 4: Laços de Repetição (<code>for</code> / <code>while</code>) e Lógica Iterativa</h3>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Curso</strong></td>
+<td>Engenharia Cartográfica</td>
+</tr>
+<tr class="even">
+<td><strong>Disciplina</strong></td>
+<td>Introdução à Programação</td>
+</tr>
+<tr class="odd">
+<td><strong>Duração Estimada</strong></td>
+<td>1h 40min</td>
+</tr>
+<tr class="even">
+<td><strong>Nível</strong></td>
+<td>Iniciante</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="contexto-desta-aula" class="level3">
+<h3 class="anchored" data-anchor-id="contexto-desta-aula">Contexto desta Aula</h3>
+<p>Nas aulas anteriores, aprendemos a guardar dados (variáveis) e coleções de dados (listas). Mas o que fazemos se tivermos 1.000 pontos para calcular? Escrevemos o código 1.000 vezes?</p>
+<p><strong>Não.</strong> Hoje aprenderemos a dizer ao computador: “Repita esta operação para todos os itens desta lista”. É aqui que a programação mostra seu verdadeiro poder de automação.</p>
+</section>
+<section id="objetivos" class="level3">
+<h3 class="anchored" data-anchor-id="objetivos">Objetivos:</h3>
+<ol type="1">
+<li>Dominar o laço <code>for</code> para percorrer listas.</li>
+<li>Compreender a diferença para o laço <code>while</code> (repetição baseada em condição).</li>
+<li>Implementar <strong>Contadores</strong> e <strong>Acumuladores</strong>.</li>
+<li>Introduzir brevemente <strong>Estruturas Condicionais</strong> (<code>if</code>) para tomadas de decisão.</li>
+<li><strong>Aplicação Prática:</strong> Processamento iterativo de dados de um caminhamento topográfico.</li>
+</ol>
+</section>
+</section>
+<section id="bloco-1-laço-for-percorrendo-coleções" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-1-laço-for-percorrendo-coleções">🔁 BLOCO 1 — Laço <code>for</code>: Percorrendo Coleções</h2>
+<section id="tempo-estimado-30-min" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-30-min">⏱️ Tempo estimado: 30 min</h3>
+<p>O laço <code>for</code> é a estrutura mais comum quando sabemos exatamente quantas vezes queremos repetir algo ou quando queremos processar cada item de uma lista que já existe.</p>
+</section>
+<section id="sintaxe" class="level3">
+<h3 class="anchored" data-anchor-id="sintaxe">Sintaxe:</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> variavel_temporaria <span class="kw">in</span> lista_ou_sequencia:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Código que será repetido</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># O Python executa este bloco para cada item da lista</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<blockquote class="blockquote">
+<p>⚠️ <strong>Indentação:</strong> O bloco de código que será repetido <strong>deve</strong> estar recuado (4 espaços).</p>
+</blockquote>
+<div id="code1" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Exemplo 1: Percorrendo uma Lista de Estações ───────────────────────────────</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>estacoes <span class="op">=</span> [<span class="st">"E0"</span>, <span class="st">"E1"</span>, <span class="st">"E2"</span>, <span class="st">"E3"</span>, <span class="st">"E4"</span>]</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== Relatório de Estações ==="</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Para cada 'est' (variável temporária) na lista 'estacoes':</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> est <span class="kw">in</span> estacoes:</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Processando estação:"</span>, est)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Processamento concluído."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="code2" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Exemplo 2: Usando a Função range() ──────────────────────────────────────────</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># range(inicio, fim) gera uma sequência de números.</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Lembre-se: o valor 'fim' não é incluído.</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Fusos UTM na região central do Brasil:"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fuso <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">22</span>, <span class="dv">25</span>): <span class="co"># Vai de 22 até 24</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Fuso"</span>, fuso)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="exercício-1-sua-vez" class="level4">
+<h4 class="anchored" data-anchor-id="exercício-1-sua-vez">✏️ Exercício 1: Sua vez</h4>
+<p>Você tem uma lista de distâncias medidas em metros: <code>distancias = [15.2, 50.5, 30.8, 110.2]</code>. Crie um laço <code>for</code> que percorra essa lista e, para cada distância, imprima o valor em quilômetros.</p>
+<div id="code_exe1" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Escreva seu código aqui</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+</section>
+<section id="bloco-2-contadores-e-acumuladores-dentro-de-laços" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-2-contadores-e-acumuladores-dentro-de-laços">➕ BLOCO 2 — Contadores e Acumuladores dentro de Laços</h2>
+<section id="tempo-estimado-35-min" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-35-min">⏱️ Tempo estimado: 35 min</h3>
+<p>Aqui é onde a iteração se torna útil para cálculos cartográficos.</p>
+<ul>
+<li><strong>Contador:</strong> Uma variável (geralmente inteira) que se incrementa em um valor fixo a cada volta do laço (ex: <code>i = i + 1</code>). Serve para saber “quantos?”.</li>
+<li><strong>Acumulador:</strong> Uma variável que soma valores variáveis a cada volta do laço (ex: <code>soma = soma + valor_atual</code>). Serve para saber “qual o total?”.</li>
+</ul>
+<blockquote class="blockquote">
+<p>💡 <strong>Dica Python:</strong> É comum usar <code>soma += valor</code> como atalho para <code>soma = soma + valor</code>.</p>
+</blockquote>
+<div id="code3" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Cálculo de Distância Total e Estatísticas ───────────────────────────────────</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Dados de entrada (listas vindas da aula anterior)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>irradiacoes_m <span class="op">=</span> [<span class="fl">45.5</span>, <span class="fl">32.1</span>, <span class="fl">58.9</span>, <span class="fl">21.3</span>, <span class="fl">30.0</span>]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Inicializar as variáveis (Muito importante!)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>distancia_total <span class="op">=</span> <span class="fl">0.0</span> <span class="co"># Acumulador</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>qtd_pontos <span class="op">=</span> <span class="dv">0</span>        <span class="co"># Contador</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== Processamento de Caderneta ==="</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Iniciar o laço for</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> dist <span class="kw">in</span> irradiacoes_m:</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    distancia_total <span class="op">=</span> distancia_total <span class="op">+</span> dist <span class="co"># Acumulando a distância</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    qtd_pontos <span class="op">=</span> qtd_pontos <span class="op">+</span> <span class="dv">1</span>             <span class="co"># Contando o ponto</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Ponto </span><span class="sc">{</span>qtd_pontos<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>dist<span class="sc">}</span><span class="ss"> m | Total acumulado: </span><span class="sc">{</span>distancia_total<span class="sc">:.1f}</span><span class="ss"> m"</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Resultados após o laço</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">=== Resultados Finais ==="</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Número total de pontos irradiados: </span><span class="sc">{</span>qtd_pontos<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Extensão total do caminhamento: </span><span class="sc">{</span>distancia_total<span class="sc">:.1f}</span><span class="ss"> m"</span>)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Distância média: </span><span class="sc">{</span>distancia_total <span class="op">/</span> qtd_pontos<span class="sc">:.2f}</span><span class="ss"> m"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="exercício-2-sua-vez" class="level4">
+<h4 class="anchored" data-anchor-id="exercício-2-sua-vez">✏️ Exercício 2: Sua vez</h4>
+<p>Imagina que você está processando dados de GPS e tem uma lista do erro posicional de cada ponto (em metros). <code>erros_gnss = [0.05, 0.12, 0.08, 0.50, 0.10, 0.22]</code> Crie um programa que use um laço para contar quantos pontos têm um erro maior que 0.15m e acumular o erro total desses pontos de baixa qualidade.</p>
+<div id="code_exe2" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Escreva seu código aqui</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+</section>
+<section id="bloco-3-introdução-breve-a-estruturas-condicionais-if" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-3-introdução-breve-a-estruturas-condicionais-if">🔀 BLOCO 3 — Introdução Breve a Estruturas Condicionais (<code>if</code>)</h2>
+<section id="tempo-estimado-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-15-min">⏱️ Tempo estimado: 15 min</h3>
+<p>Vimos no exercício anterior que as vezes não queremos processar todos os dados da mesma forma. O <code>if</code> (se) permite que o programa tome uma decisão baseada em uma condição verdadeira ou falsa.</p>
+</section>
+<section id="sintaxe-básica" class="level3">
+<h3 class="anchored" data-anchor-id="sintaxe-básica">Sintaxe Básica:</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> condicao:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Código executado SE a condição for verdadeira</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Código executado SE a condição for falsa (opcional)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="code4" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Verificação Simples de Tolerância ───────────────────────────────────────────</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>pdop_ponto <span class="op">=</span> <span class="fl">2.5</span> <span class="co"># Qualidade do sinal GPS</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>pdop_tolerancia <span class="op">=</span> <span class="fl">3.0</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> pdop_ponto <span class="op">&lt;=</span> pdop_tolerancia:</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Ponto aceito. PDOP dentro da tolerância."</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Alerta: Ponto reprovado. PDOP muito alto."</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Teste mudando o valor de 'pdop_ponto' para 4.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="bloco-4-aplicação-cartográfica-final-integrada" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-4-aplicação-cartográfica-final-integrada">🏆 BLOCO 4 — Aplicação Cartográfica Final Integrada</h2>
+<section id="tempo-estimado-25-min" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-25-min">⏱️ Tempo estimado: 25 min</h3>
+<p>Vamos unir tudo: Listas, Laços <code>for</code>, Acumuladores e Condicionais.</p>
+<p><strong>Cenário:</strong> Você tem a caderneta de campo de um caminhamento irradiado. A partir de um azimute inicial conhecido e dos ângulos horizontais e distâncias medidas para cada ponto, precisamos calcular o azimute de cada irradiação e a distância total percorrida.</p>
+<blockquote class="blockquote">
+<p><strong>Regra Simplificada de Azimutes:</strong> <code>Azimute_atual = Azimute_anterior + Ângulo_horiz_medido</code>. Se passar de 360°, subtraímos 360° (vamos usar um <code>if</code> para isso). <em>Nota: Esta é uma simplificação didática para a aula de programação. Na topografia rigorosa, o cálculo depende do tipo de caminhamento.</em></p>
+</blockquote>
+<div id="code5" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Processamento de Caminhamento Irradiado ─────────────────────────────────────</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Dados de Campo</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>azimute_inicial <span class="op">=</span> <span class="fl">45.0</span> <span class="co"># Graus</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>irradiacoes <span class="op">=</span> [<span class="st">"M1"</span>, <span class="st">"M2"</span>, <span class="st">"M3"</span>, <span class="st">"M4"</span>, <span class="st">"M5"</span>] <span class="co"># Nomes dos marcos</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>angulos_horiz <span class="op">=</span> [<span class="fl">10.0</span>, <span class="fl">15.5</span>, <span class="op">-</span><span class="fl">5.0</span>, <span class="fl">20.2</span>, <span class="fl">8.8</span>] <span class="co"># Ângulos medidos de um ponto ao outro (graus)</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>distancias_m <span class="op">=</span> [<span class="fl">45.5</span>, <span class="fl">32.1</span>, <span class="fl">58.9</span>, <span class="fl">21.3</span>, <span class="fl">30.0</span>]  <span class="co"># Distâncias medidas entre os pontos</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Inicialização</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>dist_total_acumulada <span class="op">=</span> <span class="fl">0.0</span> <span class="co"># Acumulador de distância</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>azimute_atual <span class="op">=</span> azimute_inicial <span class="co"># Acumulador de ângulo</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"=== Início do Processamento. Azimute de Ré: </span><span class="sc">{</span>azimute_inicial<span class="sc">}</span><span class="ss">° ===</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"ID | Ang. Medido | Azimute Calc | Distância | Dist. Acumulada"</span>)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"---|-------------|--------------|-----------|-----------------"</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># O Python permite percorrer múltiplas listas ao mesmo tempo com 'zip()'</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome_marco, ang_medido, dist <span class="kw">in</span> <span class="bu">zip</span>(irradiacoes, angulos_horiz, distancias_m):</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Acumulador de Ângulo (Cálculo do Novo Azimute)</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    azimute_atual <span class="op">=</span> azimute_atual <span class="op">+</span> ang_medido</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Estrutura Condicional (Correção de Azimute &gt; 360)</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> azimute_atual <span class="op">&gt;=</span> <span class="fl">360.0</span>:</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>        azimute_atual <span class="op">=</span> azimute_atual <span class="op">-</span> <span class="fl">360.0</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. Acumulador de Distância</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    dist_total_acumulada <span class="op">=</span> dist_total_acumulada <span class="op">+</span> dist</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 4. Saída formatada</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>nome_marco<span class="sc">}</span><span class="ss"> | </span><span class="sc">{</span>ang_medido<span class="sc">:11.1f}</span><span class="ss"> | </span><span class="sc">{</span>azimute_atual<span class="sc">:12.1f}</span><span class="ss">° | </span><span class="sc">{</span>dist<span class="sc">:7.1f}</span><span class="ss"> m | </span><span class="sc">{</span>dist_total_acumulada<span class="sc">:11.1f}</span><span class="ss"> m"</span>)</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">=== Fim do Processamento ==="</span>)</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Extensão Total da Poligonal Irradiada: </span><span class="sc">{</span>dist_total_acumulada<span class="sc">:.2f}</span><span class="ss"> m"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<blockquote class="blockquote">
+<p>⚠️<strong>PENSE NISSO</strong>: O método zip() funciona como um zíper de jaqueta os dentes de um lado são uma lista (ex.: nomes dos vértices) e os dentes do outro lado são outra lista (ex.: distâncias medidas).Ao fechar o zíper, cada dente se une exatamente com o dente correspondente do lado oposto, formando pares ordenados (tuplas).</p>
+</blockquote>
+</section>
+</section>
+<section id="por-que-o-zip-é-superior-ao-acesso-por-índice" class="level2">
+<h2 class="anchored" data-anchor-id="por-que-o-zip-é-superior-ao-acesso-por-índice">Por que o zip() é superior ao acesso por índice?</h2>
+<p>Sem o zip(), temos que escrever o código no estilo tradicional de C/Fortran, manipulando o tamanho da lista e controlando índices manuais:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Abordagem tradicional (estilo C) — mais sujeita a erros de índice (IndexError)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(marcos)):</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(marcos[i], angulos[i], distancias[i])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Com o zip(), o Python itera diretamente sobre os elementos em paralelo de forma pythônica e limpa:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Abordagem pythônica com zip() — limpa, legível e segura</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> marco, angulo, dist <span class="kw">in</span> <span class="bu">zip</span>(marcos, angulos, distancias):</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(marco, angulo, dist)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Aplicações cartográficas diretas do zip()Associação de coordenadas <span class="math inline">\(X, Y, Z\)</span>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>xs <span class="op">=</span> [<span class="fl">683450.0</span>, <span class="fl">683920.5</span>, <span class="fl">684100.3</span>]</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>ys <span class="op">=</span> [<span class="fl">7456200.0</span>, <span class="fl">7456650.3</span>, <span class="fl">7456300.7</span>]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>zs <span class="op">=</span> [<span class="fl">842.3</span>, <span class="fl">851.1</span>, <span class="fl">847.6</span>]</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Monta tuplas 3D diretamente para exportação ou cálculo</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>pontos_3d <span class="op">=</span> <span class="bu">list</span>(<span class="bu">zip</span>(xs, ys, zs))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Resultado: [(683450.0, 7456200.0, 842.3), ...]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cálculo entre pontos consecutivos (segmentos de alinhamento): Combinando o fatiamento da lista com o zip(), é possível iterar sobre o ponto atual e o próximo sem precisar controlar i e i + 1:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>coords_x <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">150</span>, <span class="dv">200</span>, <span class="dv">280</span>]</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Combina a lista com ela mesma deslocada de um índice:</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x_atual, x_proximo <span class="kw">in</span> <span class="bu">zip</span>(coords_x[:<span class="op">-</span><span class="dv">1</span>], coords_x[<span class="dv">1</span>:]):</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    delta_x <span class="op">=</span> x_proximo <span class="op">-</span> x_atual</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"ΔX do trecho: </span><span class="sc">{</span>delta_x<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="alert">
+<p><strong>⚠️ALERTA!</strong></p>
+<p><strong>Listas de tamanhos diferentes:</strong> Por padrão, o zip() interrompe a iteração assim que a menor lista termina (ele ignora os elementos excedentes da lista mais longa sem gerar erro).</p>
+<p><strong>Consumo do gerador:</strong> No Python 3, o zip() retorna um iterador. Para inspecionar ou imprimir o resultado diretamente no terminal/Colab, é necessário convertê-lo em lista: list(zip(lista1, lista2))</p>
+</div>
+</section>
+<section id="resumo-e-próximos-passos" class="level2">
+<h2 class="anchored" data-anchor-id="resumo-e-próximos-passos">📋 Resumo e Próximos Passos</h2>
+<p>Nesta aula, demos o passo fundamental para a automação: - Aprendemos a usar o laço <code>for</code> para repetir tarefas para cada item de uma lista. - Entendemos como <strong>Acumuladores</strong> são essenciais para calcular grandezas totais (como extensão de caminhamento ou propagação de ângulos). - Vimos brevemente como o <code>if</code> pode filtrar dados.</p>
+<section id="próxima-aula" class="level3">
+<h3 class="anchored" data-anchor-id="próxima-aula">Próxima Aula:</h3>
+<p>Para encerrar o Bloco 1, aprenderemos sobre <strong>Funções</strong>. Como encapsular esse cálculo de azimute que fizemos hoje dentro de um comando próprio (ex: <code>calcular_azimute(ré, ângulo)</code>) para reusá-lo em qualquer lugar.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Copyright 2026, Mauro Alixandrini</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

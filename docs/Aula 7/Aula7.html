@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Aula 7 - Manipulação de Arquivos e Processamento de Cadernetas – ENGJ20</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ENGJ20</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Programa</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bloco-1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bloco 1</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-1">    
+        <li>
+    <a class="dropdown-item" href="../logica_programacao_aula1.html">
+ <span class="dropdown-text">Aula 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../estruturas_dados_cartografia_aula2.html">
+ <span class="dropdown-text">Aula 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 3/aula_listas_python_cartografia_aula3.html">
+ <span class="dropdown-text">Aula 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 4/aula4.html">
+ <span class="dropdown-text">Aula 4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 5/Aula5.html">
+ <span class="dropdown-text">Aula 5</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 6/aula6.html">
+ <span class="dropdown-text">Aula 6</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 7/Aula7.html">
+ <span class="dropdown-text">Aula 7</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 8/Aula8_Laboratorio_Consolidacao.html">
+ <span class="dropdown-text">Aula 8</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bloco-2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bloco 2</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-2">    
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 9</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 10</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 11</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 12</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bloco-3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bloco 3</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-3">    
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 13</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 14</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 15</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Aula 7 - Manipulação de Arquivos e Processamento de Cadernetas</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../logo_labfsr.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../logo_labfsr.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Programa do Curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../logica_programacao_aula1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula 1 - Lógica de Programação</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../estruturas_dados_cartografia_aula2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula 2 - Estruturas Básicas</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Aula 3/Aula_3_aplicando_listas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula 3 - Utilizando Listas</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#lógica-de-programação-com-python" id="toc-lógica-de-programação-com-python" class="nav-link active" data-scroll-target="#lógica-de-programação-com-python">🗺️ Lógica de Programação com Python</a>
+  <ul class="collapse">
+  <li><a href="#aplicada-à-engenharia-cartográfica" id="toc-aplicada-à-engenharia-cartográfica" class="nav-link" data-scroll-target="#aplicada-à-engenharia-cartográfica">Aplicada à Engenharia Cartográfica</a>
+  <ul class="collapse">
+  <li><a href="#aula-7-manipulação-de-arquivos-io-validação-de-dados-e-relatórios-de-campo" id="toc-aula-7-manipulação-de-arquivos-io-validação-de-dados-e-relatórios-de-campo" class="nav-link" data-scroll-target="#aula-7-manipulação-de-arquivos-io-validação-de-dados-e-relatórios-de-campo">Aula 7: Manipulação de Arquivos (I/O), Validação de Dados e Relatórios de Campo</a></li>
+  <li><a href="#contexto-desta-aula" id="toc-contexto-desta-aula" class="nav-link" data-scroll-target="#contexto-desta-aula">Contexto desta Aula</a></li>
+  <li><a href="#objetivos-da-aula" id="toc-objetivos-da-aula" class="nav-link" data-scroll-target="#objetivos-da-aula">Objetivos da Aula:</a></li>
+  </ul></li>
+  <li><a href="#bloco-1-abertura-e-leitura-de-arquivos-de-texto-.txt-.csv" id="toc-bloco-1-abertura-e-leitura-de-arquivos-de-texto-.txt-.csv" class="nav-link" data-scroll-target="#bloco-1-abertura-e-leitura-de-arquivos-de-texto-.txt-.csv">📂 BLOCO 1 — Abertura e Leitura de Arquivos de Texto (<code>.txt</code> / <code>.csv</code>)</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-25-min" id="toc-tempo-estimado-25-min" class="nav-link" data-scroll-target="#tempo-estimado-25-min">⏱️ Tempo estimado: 25 min</a></li>
+  <li><a href="#sintaxe-básica" id="toc-sintaxe-básica" class="nav-link" data-scroll-target="#sintaxe-básica">Sintaxe Básica:</a></li>
+  <li><a href="#modos-de-abertura-principais" id="toc-modos-de-abertura-principais" class="nav-link" data-scroll-target="#modos-de-abertura-principais">Modos de Abertura Principais:</a></li>
+  </ul></li>
+  <li><a href="#bloco-2-processamento-e-validação-geodésica-de-cotas" id="toc-bloco-2-processamento-e-validação-geodésica-de-cotas" class="nav-link" data-scroll-target="#bloco-2-processamento-e-validação-geodésica-de-cotas">🧮 BLOCO 2 — Processamento e Validação Geodésica de Cotas</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-35-min" id="toc-tempo-estimado-35-min" class="nav-link" data-scroll-target="#tempo-estimado-35-min">⏱️ Tempo estimado: 35 min</a></li>
+  <li><a href="#relações-topográficas" id="toc-relações-topográficas" class="nav-link" data-scroll-target="#relações-topográficas">Relações Topográficas:</a></li>
+  </ul></li>
+  <li><a href="#bloco-3-gravação-de-relatório-pericial-em-disco-.txt" id="toc-bloco-3-gravação-de-relatório-pericial-em-disco-.txt" class="nav-link" data-scroll-target="#bloco-3-gravação-de-relatório-pericial-em-disco-.txt">📝 BLOCO 3 — Gravação de Relatório Pericial em Disco (<code>.txt</code>)</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-25-min-1" id="toc-tempo-estimado-25-min-1" class="nav-link" data-scroll-target="#tempo-estimado-25-min-1">⏱️ Tempo estimado: 25 min</a></li>
+  </ul></li>
+  <li><a href="#resumo-da-aula" id="toc-resumo-da-aula" class="nav-link" data-scroll-target="#resumo-da-aula">📋 Resumo da Aula</a>
+  <ul class="collapse">
+  <li><a href="#próximos-passos-aula-8" id="toc-próximos-passos-aula-8" class="nav-link" data-scroll-target="#próximos-passos-aula-8">🏁 Próximos Passos (Aula 8):</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Aula 7 - Manipulação de Arquivos e Processamento de Cadernetas</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Python</div>
+    <div class="quarto-category">Básico</div>
+    <div class="quarto-category">Arquivos</div>
+    <div class="quarto-category">CEAC</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="lógica-de-programação-com-python" class="level1">
+<h1>🗺️ Lógica de Programação com Python</h1>
+<section id="aplicada-à-engenharia-cartográfica" class="level2">
+<h2 class="anchored" data-anchor-id="aplicada-à-engenharia-cartográfica">Aplicada à Engenharia Cartográfica</h2>
+<section id="aula-7-manipulação-de-arquivos-io-validação-de-dados-e-relatórios-de-campo" class="level3">
+<h3 class="anchored" data-anchor-id="aula-7-manipulação-de-arquivos-io-validação-de-dados-e-relatórios-de-campo">Aula 7: Manipulação de Arquivos (I/O), Validação de Dados e Relatórios de Campo</h3>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Curso</strong></td>
+<td>Engenharia Cartográfica e de Agrimensura</td>
+</tr>
+<tr class="even">
+<td><strong>Disciplina</strong></td>
+<td>Introdução à Programação (ENGJ20)</td>
+</tr>
+<tr class="odd">
+<td><strong>Duração Estimada</strong></td>
+<td>1h 40min</td>
+</tr>
+<tr class="even">
+<td><strong>Nível</strong></td>
+<td>Intermediário</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="contexto-desta-aula" class="level3">
+<h3 class="anchored" data-anchor-id="contexto-desta-aula">Contexto desta Aula</h3>
+<p>Até agora, todos os dados que processamos foram digitados diretamente dentro do código em listas ou variáveis. No dia a dia profissional, os dados nunca vêm assim: eles chegam em <strong>arquivos exportados por equipamentos</strong> (estações totais, receptores GNSS, sensores LiDAR) ou planilhas de campo (<code>.csv</code>, <code>.txt</code>, <code>.dat</code>, <code>.xyz</code>).</p>
+<p>Hoje aprenderemos a abrir esses arquivos diretamente do disco com Python, processar milhares de registros automaticamente, validar consistências e gerar arquivos de saída formatados.</p>
+</section>
+<section id="objetivos-da-aula" class="level3">
+<h3 class="anchored" data-anchor-id="objetivos-da-aula">Objetivos da Aula:</h3>
+<ol type="1">
+<li>Dominar a abertura, leitura e escrita de arquivos de texto usando o gerenciador de contexto <code>with open(...)</code>.</li>
+<li>Tratar e limpar strings: métodos <code>.strip()</code>, <code>.split()</code> e conversão de tipos.</li>
+<li>Ler e processar arquivos tabulares delimitados (<code>.csv</code>).</li>
+<li><strong>Aplicação Prática:</strong> Leitura de caderneta de nivelamento geométrico em <code>.csv</code>, validação automática de cotas e geração de relatório de erros em <code>.txt</code>.</li>
+</ol>
+</section>
+</section>
+<section id="bloco-1-abertura-e-leitura-de-arquivos-de-texto-.txt-.csv" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-1-abertura-e-leitura-de-arquivos-de-texto-.txt-.csv">📂 BLOCO 1 — Abertura e Leitura de Arquivos de Texto (<code>.txt</code> / <code>.csv</code>)</h2>
+<section id="tempo-estimado-25-min" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-25-min">⏱️ Tempo estimado: 25 min</h3>
+<p>Em Python, a forma segura e padrão para manipular arquivos é usando o comando <code>with open()</code>.</p>
+</section>
+<section id="sintaxe-básica" class="level3">
+<h3 class="anchored" data-anchor-id="sintaxe-básica">Sintaxe Básica:</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"caminho/do/arquivo.txt"</span>, modo, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> arquivo:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Operações de leitura ou escrita</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="modos-de-abertura-principais" class="level3">
+<h3 class="anchored" data-anchor-id="modos-de-abertura-principais">Modos de Abertura Principais:</h3>
+<ul>
+<li><code>'r'</code> (Read): Leitura (o arquivo deve existir).</li>
+<li><code>'w'</code> (Write): Escrita (cria um novo arquivo ou sobrescreve se já existir).</li>
+<li><code>'a'</code> (Append): Anexar (adiciona conteúdo ao final sem apagar o existente).</li>
+</ul>
+<blockquote class="blockquote">
+<p>💡 <strong>Por que usar <code>with</code>?</strong><br>
+O gerenciador <code>with</code> fecha o arquivo automaticamente ao final do bloco, mesmo se ocorrer algum erro no meio do processamento, evitando corrupção de dados ou travamento do arquivo pelo sistema operacional.</p>
+</blockquote>
+<div id="code1" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Criando uma Caderneta CSV Didática em Disco para Leitura ─────────────────</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Vamos simular um arquivo exportado por um nível digital ou estação total</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>conteudo_caderneta <span class="op">=</span> <span class="st">"""ponto;visada_re;visada_vante;cota_referencia</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="st">RN-01;1.452;;100.000</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">EST-01;1.320;2.105;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">EST-02;0.985;1.840;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">EST-03;1.150;0.540;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">RN-01;;2.162;100.000</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Gravando o arquivo inicial no disco</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"caderneta_campo.csv"</span>, <span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    f.write(conteudo_caderneta.strip())</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Arquivo 'caderneta_campo.csv' gerado com sucesso no ambiente!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="code2" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Lendo o Arquivo Linha por Linha e Limpando Strings ────────────────────────</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Ao ler arquivos de texto, duas funções de string são indispensáveis:</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. .strip() -&gt; remove quebras de linha (\n) e espaços extras no início/fim.</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. .split(separador) -&gt; fatia a linha em uma lista com base no delimitador.</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"caderneta_campo.csv"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    linhas <span class="op">=</span> f.readlines() <span class="co"># Lê todas as linhas para uma lista</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Total de linhas lidas: </span><span class="sc">{</span><span class="bu">len</span>(linhas)<span class="sc">}</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># A primeira linha é o cabeçalho</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>cabecalho <span class="op">=</span> linhas[<span class="dv">0</span>].strip().split(<span class="st">";"</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Cabeçalho fatiado:"</span>, cabecalho)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># As demais linhas contêm as medições</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> linha <span class="kw">in</span> linhas[<span class="dv">1</span>:]:</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    dados <span class="op">=</span> linha.strip().split(<span class="st">";"</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Dados do ponto:"</span>, dados)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="bloco-2-processamento-e-validação-geodésica-de-cotas" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-2-processamento-e-validação-geodésica-de-cotas">🧮 BLOCO 2 — Processamento e Validação Geodésica de Cotas</h2>
+<section id="tempo-estimado-35-min" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-35-min">⏱️ Tempo estimado: 35 min</h3>
+<p>No <strong>nivelamento geométrico fechado</strong>, partimos de uma referência de nível (<span class="math inline">\(RN\)</span>) de cota conhecida, percorremos as estações intermediárias e retornamos ao mesmo <span class="math inline">\(RN\)</span>.</p>
+</section>
+<section id="relações-topográficas" class="level3">
+<h3 class="anchored" data-anchor-id="relações-topográficas">Relações Topográficas:</h3>
+<ol type="1">
+<li><strong>Plano de Referência do Aparelho (<span class="math inline">\(AI\)</span> - Altura do Instrumento):</strong> <span class="math display">\[AI = \text{Cota anterior} + \text{Visada de Ré}\]</span></li>
+<li><strong>Cota do Próximo Ponto:</strong> <span class="math display">\[\text{Cota calculada} = AI - \text{Visada de Vante}\]</span></li>
+<li><strong>Erro de Fechamento do Circuito (<span class="math inline">\(e_f\)</span>):</strong> <span class="math display">\[e_f = \text{Cota calculada final} - \text{Cota oficial de partida}\]</span></li>
+<li><strong>Tolerância Normativa (exemplo didático de classe II):</strong> <span class="math display">\[T = \pm 10\text{ mm} \sqrt{K} \quad \text{ou valor fixo de tolerância (ex: } \pm 0.015\text{ m)}\]</span></li>
+</ol>
+<p>Se <span class="math inline">\(|e_f| &gt; T\)</span>, o nivelamento é <strong>reprovado</strong>, e o programa deve gerar um alerta pericial.</p>
+<div id="code3" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Parser e Algoritmo de Cálculo do Nivelamento ─────────────────────────────</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>registros_processados <span class="op">=</span> []</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>cota_atual <span class="op">=</span> <span class="fl">100.000</span> <span class="co"># Cota de partida no RN-01</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>altura_instrumento <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"caderneta_campo.csv"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    linhas <span class="op">=</span> f.readlines()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Itera a partir da linha 1 (ignora cabeçalho)</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> linha <span class="kw">in</span> linhas[<span class="dv">1</span>:]:</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    colunas <span class="op">=</span> linha.strip().split(<span class="st">";"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    ponto <span class="op">=</span> colunas[<span class="dv">0</span>]</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    str_re <span class="op">=</span> colunas[<span class="dv">1</span>]</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    str_vante <span class="op">=</span> colunas[<span class="dv">2</span>]</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Conversão segura de valores vazios para float</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    visada_re <span class="op">=</span> <span class="bu">float</span>(str_re) <span class="cf">if</span> str_re <span class="op">!=</span> <span class="st">""</span> <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    visada_vante <span class="op">=</span> <span class="bu">float</span>(str_vante) <span class="cf">if</span> str_vante <span class="op">!=</span> <span class="st">""</span> <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Se houver visada de vante, calcula a cota do ponto visado</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> visada_vante <span class="op">&gt;</span> <span class="fl">0.0</span>:</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>        cota_atual <span class="op">=</span> altura_instrumento <span class="op">-</span> visada_vante</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Se houver visada de ré, atualiza o plano do aparelho para a próxima visada</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> visada_re <span class="op">&gt;</span> <span class="fl">0.0</span>:</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>        altura_instrumento <span class="op">=</span> cota_atual <span class="op">+</span> visada_re</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    registros_processados.append({</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ponto"</span>: ponto,</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>        <span class="st">"re"</span>: visada_re,</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        <span class="st">"vante"</span>: visada_vante,</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">"ai"</span>: altura_instrumento,</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>        <span class="st">"cota"</span>: cota_atual</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"=== CADERNETA PROCESSADA EM MEMÓRIA ==="</span>)</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> r <span class="kw">in</span> registros_processados:</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Estação: </span><span class="sc">{</span>r[<span class="st">'ponto'</span>]<span class="sc">:&lt;7}</span><span class="ss"> | Ré: </span><span class="sc">{</span>r[<span class="st">'re'</span>]<span class="sc">:&gt;6.3f}</span><span class="ss"> | Vante: </span><span class="sc">{</span>r[<span class="st">'vante'</span>]<span class="sc">:&gt;6.3f}</span><span class="ss"> | AI: </span><span class="sc">{</span>r[<span class="st">'ai'</span>]<span class="sc">:&gt;7.3f}</span><span class="ss"> | Cota: </span><span class="sc">{</span>r[<span class="st">'cota'</span>]<span class="sc">:&gt;7.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="bloco-3-gravação-de-relatório-pericial-em-disco-.txt" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-3-gravação-de-relatório-pericial-em-disco-.txt">📝 BLOCO 3 — Gravação de Relatório Pericial em Disco (<code>.txt</code>)</h2>
+<section id="tempo-estimado-25-min-1" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-25-min-1">⏱️ Tempo estimado: 25 min</h3>
+<p>Agora vamos validar a precisão do fechamento e gravar um relatório formal em formato texto diretamente no disco utilizando o modo <code>'w'</code> do <code>open()</code>.</p>
+<div id="code4" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Validação e Gravação do Relatório de Erros ─────────────────────────────────</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>cota_partida <span class="op">=</span> <span class="fl">100.000</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>cota_chegada <span class="op">=</span> registros_processados[<span class="op">-</span><span class="dv">1</span>][<span class="st">"cota"</span>]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>erro_fechamento <span class="op">=</span> cota_chegada <span class="op">-</span> cota_partida</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>tolerancia <span class="op">=</span> <span class="fl">0.015</span> <span class="co"># 15 mm</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>status_aprovacao <span class="op">=</span> <span class="st">"APROVADO"</span> <span class="cf">if</span> <span class="bu">abs</span>(erro_fechamento) <span class="op">&lt;=</span> tolerancia <span class="cf">else</span> <span class="st">"REPROVADO"</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>nome_relatorio <span class="op">=</span> <span class="st">"relatorio_fechamento_nivelamento.txt"</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(nome_relatorio, <span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> arq:</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="st">"=================================================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="st">"       RELATÓRIO PERICIAL DE NIVELAMENTO GEOMÉTRICO              </span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="st">"=================================================================</span><span class="ch">\n\n</span><span class="st">"</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="ss">f"Referência de Nível Inicial : RN-01 (Cota Oficial: </span><span class="sc">{</span>cota_partida<span class="sc">:.3f}</span><span class="ss"> m)</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="ss">f"Cota Calculada de Retorno   : </span><span class="sc">{</span>cota_chegada<span class="sc">:.3f}</span><span class="ss"> m</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="ss">f"Erro de Fechamento Obtido   : </span><span class="sc">{</span>erro_fechamento<span class="sc">:+.4f}</span><span class="ss"> m (</span><span class="sc">{</span>erro_fechamento<span class="op">*</span><span class="dv">1000</span><span class="sc">:+.1f}</span><span class="ss"> mm)</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="ss">f"Tolerância Máxima Permitida : </span><span class="sc">{</span>tolerancia<span class="sc">:.3f}</span><span class="ss"> m (</span><span class="sc">{</span>tolerancia<span class="op">*</span><span class="dv">1000</span><span class="sc">:.1f}</span><span class="ss"> mm)</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="ss">f"STATUS DO LEVANTAMENTO      : </span><span class="sc">{</span>status_aprovacao<span class="sc">}</span><span class="ch">\n\n</span><span class="ss">"</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="st">"-----------------------------------------------------------------</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="st">"PONTO    VIS_RÉ (m)  VIS_VANTE (m)   AI (m)       COTA CALC (m)  </span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="st">"-----------------------------------------------------------------</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> reg <span class="kw">in</span> registros_processados:</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        arq.write(<span class="ss">f"</span><span class="sc">{</span>reg[<span class="st">'ponto'</span>]<span class="sc">:&lt;8}</span><span class="ss"> </span><span class="sc">{</span>reg[<span class="st">'re'</span>]<span class="sc">:&gt;10.3f}</span><span class="ss">  </span><span class="sc">{</span>reg[<span class="st">'vante'</span>]<span class="sc">:&gt;12.3f}</span><span class="ss">  </span><span class="sc">{</span>reg[<span class="st">'ai'</span>]<span class="sc">:&gt;8.3f}</span><span class="ss">    </span><span class="sc">{</span>reg[<span class="st">'cota'</span>]<span class="sc">:&gt;11.3f}</span><span class="ch">\n</span><span class="ss">"</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    arq.write(<span class="st">"=================================================================</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Relatório '</span><span class="sc">{</span>nome_relatorio<span class="sc">}</span><span class="ss">' gravado no disco com sucesso!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="code5" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Conferindo o Arquivo Gravado Lendo Novamente ──────────────────────────────</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"relatorio_fechamento_nivelamento.txt"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> arq:</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(arq.read())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="desafio-prático-da-aula-filtro-e-limpeza-de-arquivo-gnss-em-csv" class="level4">
+<h4 class="anchored" data-anchor-id="desafio-prático-da-aula-filtro-e-limpeza-de-arquivo-gnss-em-csv">🎯 Desafio Prático da Aula: Filtro e Limpeza de Arquivo GNSS em CSV</h4>
+<p>Muitas vezes, receptores GNSS descarregam dados com pontos que perderam o rastreio fixo (ex: PDOP alto ou desvio padrão excessivo).</p>
+<p>Dado o arquivo CSV simulado abaixo, escreva um script que: 1. Abra o arquivo <code>coleta_gnss.csv</code>. 2. Filtre apenas os pontos com precisão horizontal (<code>sigma_h</code>) <strong>menor ou igual a 0.05 metros</strong>. 3. Grave um novo arquivo limpo chamado <code>gnss_aprovados.csv</code> contendo apenas os pontos aprovados.</p>
+<div id="code_desafio" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Gerando o arquivo CSV de teste para o desafio:</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>dados_brutos_gnss <span class="op">=</span> <span class="st">"""id_ponto,este_utm,norte_utm,sigma_h</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="st">PT-01,542100.25,8563200.10,0.021</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="st">PT-02,542150.80,8563245.50,0.089</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="st">PT-03,542200.12,8563290.00,0.015</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="st">PT-04,542250.60,8563340.20,0.120</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="st">PT-05,542300.05,8563385.75,0.034</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"coleta_gnss.csv"</span>, <span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    f.write(dados_brutos_gnss.strip())</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Escreva seu código de filtragem e gravação aqui:</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+</section>
+<section id="resumo-da-aula" class="level2">
+<h2 class="anchored" data-anchor-id="resumo-da-aula">📋 Resumo da Aula</h2>
+<p>Hoje conectamos a programação diretamente com o fluxo de trabalho real de campo: - Aprendemos a abrir, iterar e fechar arquivos de forma segura com <code>with open()</code>. - Vimos como tratar arquivos tabulares (<code>.csv</code>) com <code>.strip()</code> e <code>.split()</code>. - Implementamos a leitura de uma caderneta real de nivelamento, validando o fechamento do circuito. - Automatizamos a geração de relatórios periciais formatados em <code>.txt</code> diretamente no disco.</p>
+<section id="próximos-passos-aula-8" class="level3">
+<h3 class="anchored" data-anchor-id="próximos-passos-aula-8">🏁 Próximos Passos (Aula 8):</h3>
+<p>Na próxima aula, faremos o <strong>Laboratório Prático de Consolidação do Bloco 1</strong>, unindo todos os conceitos vistos até aqui (variáveis, condicionais, listas, laços, funções e manipulação de arquivos) em um desafio integrado.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Copyright 2026, Mauro Alixandrini</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

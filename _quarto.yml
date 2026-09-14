@@ -1,6 +1,6 @@
 project:
   type: website
-
+  output-dir: docs
 website:
   title: "ENGJ20"
   page-navigation: true
@@ -15,16 +15,36 @@ website:
           text: Aula 1
         - href: estruturas_dados_cartografia_aula2.ipynb
           text: Aula 2
-        - href: Aula 3/Aula_3_aplicando_listas.md
+        - href: Aula 3/aula_listas_python_cartografia_aula3.ipynb
           text: Aula 3  
+        - href: Aula 4/aula4.ipynb
+          text: Aula 4
+        - href: Aula 5/Aula5.ipynb
+          text: Aula 5  
+        - href: Aula 6/aula6.ipynb
+          text: Aula 6 
+        - href: Aula 7/Aula7.ipynb
+          text: Aula 7
+        - href: Aula 8/Aula8_Laboratorio_Consolidacao.ipynb
+          text: Aula 8
       - text: Bloco 2
         menu:
-        - text: Aula 4
+        - text: Aula 9
+          href: producao.qmd 
+        - text: Aula 10
+          href: producao.qmd 
+        - text: Aula 11
+          href: producao.qmd
+        - text: Aula 12
           href: producao.qmd 
       - text: Bloco 3
         menu: 
-        - text: Aula 10
+        - text: Aula 13
           href: producao.qmd
+        - text: Aula 14
+          href: producao.qmd 
+        - text: Aula 15
+          href: producao.qmd 
       - href: about.qmd
         text: Sobre 
   sidebar:

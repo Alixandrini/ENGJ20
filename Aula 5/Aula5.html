@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Aula 5 - Funções e Cálculo de Área por Gauss – ENGJ20</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">ENGJ20</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Programa</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bloco-1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bloco 1</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-1">    
+        <li>
+    <a class="dropdown-item" href="../logica_programacao_aula1.html">
+ <span class="dropdown-text">Aula 1</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../estruturas_dados_cartografia_aula2.html">
+ <span class="dropdown-text">Aula 2</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 3/aula_listas_python_cartografia_aula3.html">
+ <span class="dropdown-text">Aula 3</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 4/aula4.html">
+ <span class="dropdown-text">Aula 4</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 5/Aula5.html">
+ <span class="dropdown-text">Aula 5</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 6/aula6.html">
+ <span class="dropdown-text">Aula 6</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 7/Aula7.html">
+ <span class="dropdown-text">Aula 7</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Aula 8/Aula8_Laboratorio_Consolidacao.html">
+ <span class="dropdown-text">Aula 8</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bloco-2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bloco 2</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-2">    
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 9</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 10</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 11</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 12</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bloco-3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Bloco 3</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-3">    
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 13</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 14</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../producao.html">
+ <span class="dropdown-text">Aula 15</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Aula 5 - Funções e Cálculo de Área por Gauss</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../logo_labfsr.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../logo_labfsr.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Programa do Curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../logica_programacao_aula1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula 1 - Lógica de Programação</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../estruturas_dados_cartografia_aula2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula 2 - Estruturas Básicas</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Aula 3/Aula_3_aplicando_listas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula 3 - Utilizando Listas</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#lógica-de-programação-com-python" id="toc-lógica-de-programação-com-python" class="nav-link active" data-scroll-target="#lógica-de-programação-com-python">🗺️ Lógica de Programação com Python</a>
+  <ul class="collapse">
+  <li><a href="#aplicada-à-engenharia-cartográfica" id="toc-aplicada-à-engenharia-cartográfica" class="nav-link" data-scroll-target="#aplicada-à-engenharia-cartográfica">Aplicada à Engenharia Cartográfica</a>
+  <ul class="collapse">
+  <li><a href="#aula-5-funções-modularização-e-a-fórmula-de-gauss-shoelace" id="toc-aula-5-funções-modularização-e-a-fórmula-de-gauss-shoelace" class="nav-link" data-scroll-target="#aula-5-funções-modularização-e-a-fórmula-de-gauss-shoelace">Aula 5: Funções, Modularização e a Fórmula de Gauss (Shoelace)</a></li>
+  <li><a href="#contexto-desta-aula" id="toc-contexto-desta-aula" class="nav-link" data-scroll-target="#contexto-desta-aula">Contexto desta Aula</a></li>
+  <li><a href="#objetivos-da-aula" id="toc-objetivos-da-aula" class="nav-link" data-scroll-target="#objetivos-da-aula">Objetivos da Aula:</a></li>
+  </ul></li>
+  <li><a href="#bloco-1-anatomia-de-uma-função-em-python" id="toc-bloco-1-anatomia-de-uma-função-em-python" class="nav-link" data-scroll-target="#bloco-1-anatomia-de-uma-função-em-python">🧱 BLOCO 1 — Anatomia de uma Função em Python</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-25-min" id="toc-tempo-estimado-25-min" class="nav-link" data-scroll-target="#tempo-estimado-25-min">⏱️ Tempo estimado: 25 min</a></li>
+  <li><a href="#sintaxe-básica" id="toc-sintaxe-básica" class="nav-link" data-scroll-target="#sintaxe-básica">Sintaxe Básica:</a></li>
+  </ul></li>
+  <li><a href="#bloco-2-fundamentação-o-método-de-gauss-shoelace-formula" id="toc-bloco-2-fundamentação-o-método-de-gauss-shoelace-formula" class="nav-link" data-scroll-target="#bloco-2-fundamentação-o-método-de-gauss-shoelace-formula">📐 BLOCO 2 — Fundamentação: O Método de Gauss (Shoelace Formula)</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-25-min-1" id="toc-tempo-estimado-25-min-1" class="nav-link" data-scroll-target="#tempo-estimado-25-min-1">⏱️ Tempo estimado: 25 min</a></li>
+  <li><a href="#formulação-matemática" id="toc-formulação-matemática" class="nav-link" data-scroll-target="#formulação-matemática">Formulação Matemática:</a></li>
+  </ul></li>
+  <li><a href="#bloco-3-construindo-a-função-reutilizável-de-gauss" id="toc-bloco-3-construindo-a-função-reutilizável-de-gauss" class="nav-link" data-scroll-target="#bloco-3-construindo-a-função-reutilizável-de-gauss">💻 BLOCO 3 — Construindo a Função Reutilizável de Gauss</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-30-min" id="toc-tempo-estimado-30-min" class="nav-link" data-scroll-target="#tempo-estimado-30-min">⏱️ Tempo estimado: 30 min</a></li>
+  </ul></li>
+  <li><a href="#bloco-4-aplicação-prática-integrada-relatório-cadastral-completo" id="toc-bloco-4-aplicação-prática-integrada-relatório-cadastral-completo" class="nav-link" data-scroll-target="#bloco-4-aplicação-prática-integrada-relatório-cadastral-completo">🏆 BLOCO 4 — Aplicação Prática Integrada: Relatório Cadastral Completo</a>
+  <ul class="collapse">
+  <li><a href="#tempo-estimado-20-min" id="toc-tempo-estimado-20-min" class="nav-link" data-scroll-target="#tempo-estimado-20-min">⏱️ Tempo estimado: 20 min</a></li>
+  </ul></li>
+  <li><a href="#resumo-da-aula" id="toc-resumo-da-aula" class="nav-link" data-scroll-target="#resumo-da-aula">📋 Resumo da Aula</a>
+  <ul class="collapse">
+  <li><a href="#próximos-passos-aula-6" id="toc-próximos-passos-aula-6" class="nav-link" data-scroll-target="#próximos-passos-aula-6">📚 Próximos Passos (Aula 6):</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Aula 5 - Funções e Cálculo de Área por Gauss</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Python</div>
+    <div class="quarto-category">Básico</div>
+    <div class="quarto-category">Modularização</div>
+    <div class="quarto-category">CEAC</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="lógica-de-programação-com-python" class="level1">
+<h1>🗺️ Lógica de Programação com Python</h1>
+<section id="aplicada-à-engenharia-cartográfica" class="level2">
+<h2 class="anchored" data-anchor-id="aplicada-à-engenharia-cartográfica">Aplicada à Engenharia Cartográfica</h2>
+<section id="aula-5-funções-modularização-e-a-fórmula-de-gauss-shoelace" class="level3">
+<h3 class="anchored" data-anchor-id="aula-5-funções-modularização-e-a-fórmula-de-gauss-shoelace">Aula 5: Funções, Modularização e a Fórmula de Gauss (Shoelace)</h3>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Curso</strong></td>
+<td>Engenharia Cartográfica e de Agrimensura</td>
+</tr>
+<tr class="even">
+<td><strong>Disciplina</strong></td>
+<td>Introdução à Programação (ENGJ20)</td>
+</tr>
+<tr class="odd">
+<td><strong>Duração Estimada</strong></td>
+<td>1h 40min</td>
+</tr>
+<tr class="even">
+<td><strong>Nível</strong></td>
+<td>Intermediário Inicial</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="contexto-desta-aula" class="level3">
+<h3 class="anchored" data-anchor-id="contexto-desta-aula">Contexto desta Aula</h3>
+<p>Nas aulas anteriores, escrevemos scripts sequenciais: o código começava na primeira linha e terminava na última. Se precisássemos converter uma coordenada ou calcular uma área três vezes, tínhamos que copiar e colar o mesmo bloco de código.</p>
+<p>Hoje daremos o salto para o princípio <strong>DRY (Don’t Repeat Yourself)</strong> através de <strong>Funções</strong>. Funções permitem encapsular uma rotina de cálculo sob um único nome, aceitando parâmetros de entrada e devolvendo resultados que podem ser reutilizados em qualquer parte do programa ou em bibliotecas futuras (como no PyQGIS).</p>
+</section>
+<section id="objetivos-da-aula" class="level3">
+<h3 class="anchored" data-anchor-id="objetivos-da-aula">Objetivos da Aula:</h3>
+<ol type="1">
+<li>Compreender a anatomia de uma função: <code>def</code>, parâmetros, escopo e comando <code>return</code>.</li>
+<li>Aprender a definir parâmetros posicionais e com valores padrão (<em>default</em>).</li>
+<li>Compreender a formulação matemática do <strong>Método de Gauss / Shoelace Formula</strong> para polígonos.</li>
+<li>Implementar uma função robusta para cálculo de área de glebas a partir de listas de vértices <span class="math inline">\((X, Y)\)</span>.</li>
+</ol>
+</section>
+</section>
+<section id="bloco-1-anatomia-de-uma-função-em-python" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-1-anatomia-de-uma-função-em-python">🧱 BLOCO 1 — Anatomia de uma Função em Python</h2>
+<section id="tempo-estimado-25-min" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-25-min">⏱️ Tempo estimado: 25 min</h3>
+<p>Uma <strong>função</strong> é um bloco de instruções reutilizável que só é executado quando é chamado (<em>invocado</em>).</p>
+</section>
+<section id="sintaxe-básica" class="level3">
+<h3 class="anchored" data-anchor-id="sintaxe-básica">Sintaxe Básica:</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> nome_da_funcao(parametro1, parametro2):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Docstring: breve explicação do que a função faz."""</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Bloco de processamento</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    resultado <span class="op">=</span> parametro1 <span class="op">+</span> parametro2</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> resultado</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>def</code>: palavra reservada que declara o início da função.</li>
+<li><strong>Parâmetros</strong>: variáveis que recebem os dados passados para a função.</li>
+<li><code>return</code>: envia o valor resultante de volta para quem chamou a função. Sem o <code>return</code>, a função executa a conta mas não entrega o resultado para ser armazenado em variáveis.</li>
+</ul>
+<div id="code1" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Exemplo 1: Função Simples de Conversão de Escala ──────────────────────────</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> distancia_terreno(dist_papel_cm, denominador_escala):</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Calcula a distância real no terreno (em metros) dada uma medida no papel (cm)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">    e o denominador da escala cartográfica (ex: 50000 para 1:50.000).</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1 cm no papel * denominador = cm no terreno -&gt; dividido por 100 = metros</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    d_metros <span class="op">=</span> (dist_papel_cm <span class="op">*</span> denominador_escala) <span class="op">/</span> <span class="fl">100.0</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> d_metros</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Chamando a função para diferentes cartas topográficas</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>d1 <span class="op">=</span> distancia_terreno(<span class="fl">4.5</span>, <span class="dv">25000</span>) <span class="co"># 4.5 cm em carta 1:25.000</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>d2 <span class="op">=</span> distancia_terreno(<span class="fl">4.5</span>, <span class="dv">50000</span>) <span class="co"># 4.5 cm em carta 1:50.000</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Trecho na carta 1:25.000: </span><span class="sc">{</span>d1<span class="sc">:.1f}</span><span class="ss"> m"</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Trecho na carta 1:50.000: </span><span class="sc">{</span>d2<span class="sc">:.1f}</span><span class="ss"> m"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="code2" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Exemplo 2: Parâmetros Opcionais (Valores Padrão) ─────────────────────────</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Podemos definir valores padrão para parâmetros caso o usuário não os forneça.</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calcula_fuso_utm(longitude, hemisferio_padrao<span class="op">=</span><span class="st">"S"</span>):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Retorna o fuso UTM e o hemisfério a partir da longitude em graus decimais."""</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    fuso <span class="op">=</span> <span class="bu">int</span>((longitude <span class="op">+</span> <span class="dv">180</span>) <span class="op">/</span> <span class="dv">6</span>) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fuso, hemisferio_padrao <span class="co"># Retorna dois valores em uma tupla</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Chamando sem passar o hemisfério (assume o padrão "S")</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>fuso_salvador, hemi <span class="op">=</span> calcula_fuso_utm(<span class="op">-</span><span class="fl">38.51</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Salvador: Fuso </span><span class="sc">{</span>fuso_salvador<span class="sc">}{</span>hemi<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Sobrescrevendo o hemisfério padrão</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>fuso_lisboa, hemi_lisboa <span class="op">=</span> calcula_fuso_utm(<span class="op">-</span><span class="fl">9.14</span>, hemisferio_padrao<span class="op">=</span><span class="st">"N"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Lisboa:   Fuso </span><span class="sc">{</span>fuso_lisboa<span class="sc">}{</span>hemi_lisboa<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="exercício-1-sua-vez" class="level4">
+<h4 class="anchored" data-anchor-id="exercício-1-sua-vez">✏️ Exercício 1: Sua vez</h4>
+<p>Crie uma função chamada <code>distancia_euclidiana(x1, y1, x2, y2)</code> que receba as coordenadas cartesianas de dois pontos e retorne a distância plana em metros entre eles:<br>
+<span class="math display">\[d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\]</span></p>
+<p>Teste sua função calculando a distância entre o ponto <span class="math inline">\(A(683450.0, 7456200.0)\)</span> e o ponto <span class="math inline">\(B(683920.5, 7456650.3)\)</span>.</p>
+<div id="code_exe1" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Escreva a sua função aqui:</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+</section>
+<section id="bloco-2-fundamentação-o-método-de-gauss-shoelace-formula" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-2-fundamentação-o-método-de-gauss-shoelace-formula">📐 BLOCO 2 — Fundamentação: O Método de Gauss (Shoelace Formula)</h2>
+<section id="tempo-estimado-25-min-1" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-25-min-1">⏱️ Tempo estimado: 25 min</h3>
+<p>O <strong>Método de Gauss</strong>, também conhecido na geometria computacional como <strong>Shoelace Formula</strong> (Fórmula do Cadarço), é o algoritmo analítico padrão para calcular a área de qualquer polígono simples e fechado a partir das coordenadas <span class="math inline">\((X, Y)\)</span> de seus vértices no plano topográfico.</p>
+</section>
+<section id="formulação-matemática" class="level3">
+<h3 class="anchored" data-anchor-id="formulação-matemática">Formulação Matemática:</h3>
+<p>Para um polígono com <span class="math inline">\(n\)</span> vértices orientados em sentido horário ou anti-horário, a área <span class="math inline">\(A\)</span> é dada por:</p>
+<p><span class="math display">\[A = \frac{1}{2} \left| \sum_{i=0}^{n-1} (X_i \cdot Y_{i+1} - X_{i+1} \cdot Y_i) \right|\]</span></p>
+<p>Ou, de forma equivalente (produto das diagonais cruzadas expandidas):</p>
+<p><span class="math display">\[2A = | (X_0 Y_1 + X_1 Y_2 + \dots + X_{n-1} Y_0) - (Y_0 X_1 + Y_1 X_2 + \dots + Y_{n-1} X_0) |\]</span></p>
+<pre><code> Matriz das Coordenadas ("Cadarço"): 
+    X0      Y0
+      \    /
+    X1  &gt;&lt;  Y1       Termos (+): X0*Y1 + X1*Y2 + ...
+      /    \
+    X2      Y2       Termos (-): Y0*X1 + Y1*X2 + ...
+    ...
+    Xn-1    Yn-1
+      \    /
+    X0      Y0       (Fecha no vértice inicial!)</code></pre>
+<blockquote class="blockquote">
+<p><strong>O Desafio Computacional:</strong><br>
+Quando o laço de repetição chega ao último vértice (<span class="math inline">\(i = n - 1\)</span>), o próximo vértice (<span class="math inline">\(i + 1\)</span>) deve ser obrigatoriamente o vértice inicial (<span class="math inline">\(0\)</span>).<br>
+Veremos duas formas elegantes de resolver esse fechamento em Python:<br>
+1. <strong>Indexação Circular</strong> com o operador de resto da divisão <code>% n</code>. 2. <strong>Duplicação do vértice inicial</strong> ao final da lista de vértices.</p>
+</blockquote>
+<div id="code3" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Demonstração: O Truque da Indexação Circular `% n` ───────────────────────</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>vertices_demo <span class="op">=</span> [<span class="st">"V0"</span>, <span class="st">"V1"</span>, <span class="st">"V2"</span>, <span class="st">"V3"</span>]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(vertices_demo) <span class="co"># 4 vértices</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Conectando cada vértice ao seguinte:"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    atual   <span class="op">=</span> vertices_demo[i]</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    proximo <span class="op">=</span> vertices_demo[(i <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> n] <span class="co"># Quando i=3: (3 + 1) % 4 = 0 (volta ao início!)</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Segmento </span><span class="sc">{</span>i <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>atual<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>proximo<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="bloco-3-construindo-a-função-reutilizável-de-gauss" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-3-construindo-a-função-reutilizável-de-gauss">💻 BLOCO 3 — Construindo a Função Reutilizável de Gauss</h2>
+<section id="tempo-estimado-30-min" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-30-min">⏱️ Tempo estimado: 30 min</h3>
+<p>Vamos encapsular o cálculo de área em uma função modular que aceita duas listas paralelas: uma com as coordenadas <span class="math inline">\(X\)</span> (ou Este) e outra com as coordenadas <span class="math inline">\(Y\)</span> (ou Norte).</p>
+<div id="code4" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Implementação da Função de Gauss (Shoelace) ───────────────────────────────</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calcular_area_gauss(coords_x, coords_y):</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Calcula a área de um polígono fechado usando a fórmula de Gauss (Shoelace).</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">    Parâmetros:</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">        coords_x (list): lista com as coordenadas X (Easting) dos vértices.</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">        coords_y (list): lista com as coordenadas Y (Northing) dos vértices.</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">        </span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co">    Retorno:</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="co">        float: área do polígono em metros quadrados (m²).</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Validação de integridade: as duas listas precisam ter o mesmo tamanho</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(coords_x) <span class="op">!=</span> <span class="bu">len</span>(coords_y):</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Erro: O número de coordenadas X e Y deve ser idêntico."</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.0</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Um polígono necessita de no mínimo 3 vértices</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(coords_x)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> n <span class="op">&lt;</span> <span class="dv">3</span>:</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Erro: Um polígono precisa de pelo menos 3 vértices."</span>)</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.0</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    soma_diagonal_positiva <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    soma_diagonal_negativa <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Iteração sobre os vértices com fechamento automático no índice 0 via `% n`</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>        prox <span class="op">=</span> (i <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> n</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>        soma_diagonal_positiva <span class="op">+=</span> coords_x[i] <span class="op">*</span> coords_y[prox]</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>        soma_diagonal_negativa <span class="op">+=</span> coords_y[i] <span class="op">*</span> coords_x[prox]</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Fórmula: Área = 0.5 * |soma_pos - soma_neg|</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    area <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="bu">abs</span>(soma_diagonal_positiva <span class="op">-</span> soma_diagonal_negativa)</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> area</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Teste com um Lote Retangular Conhecido (50m x 100m = 5.000 m²)</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>x_teste <span class="op">=</span> [<span class="fl">0.0</span>, <span class="fl">50.0</span>, <span class="fl">50.0</span>, <span class="fl">0.0</span>]</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>y_teste <span class="op">=</span> [<span class="fl">0.0</span>, <span class="fl">0.0</span>, <span class="fl">100.0</span>, <span class="fl">100.0</span>]</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>area_calculada <span class="op">=</span> calcular_area_gauss(x_teste, y_teste)</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Área de validação do lote: </span><span class="sc">{</span>area_calculada<span class="sc">:.2f}</span><span class="ss"> m²"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="bloco-4-aplicação-prática-integrada-relatório-cadastral-completo" class="level2">
+<h2 class="anchored" data-anchor-id="bloco-4-aplicação-prática-integrada-relatório-cadastral-completo">🏆 BLOCO 4 — Aplicação Prática Integrada: Relatório Cadastral Completo</h2>
+<section id="tempo-estimado-20-min" class="level3">
+<h3 class="anchored" data-anchor-id="tempo-estimado-20-min">⏱️ Tempo estimado: 20 min</h3>
+<p>Em um projeto de regularização fundiária ou cadastro técnico multifinalitário, precisamos fornecer a área não apenas em <strong>metros quadrados (<span class="math inline">\(m^2\)</span>)</strong>, mas também convertida em <strong>hectares (<span class="math inline">\(ha\)</span>)</strong> e <strong>alqueires</strong>, além de relatar os vértices envolvidos no memorial.</p>
+<div id="code5" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Função Reutilizável de Relatório Cadastral ─────────────────────────────────</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> relatorio_gleba(nome_gleba, vertices_x, vertices_y, tipo_alqueire<span class="op">=</span><span class="st">"paulista"</span>):</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Gera o relatório pericial de área de um imóvel rural a partir das coordenadas UTM.</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Tipos de alqueire suportados: 'paulista' (24.200 m²) ou 'baiano' (96.800 m²).</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    area_m2 <span class="op">=</span> calcular_area_gauss(vertices_x, vertices_y)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    area_ha <span class="op">=</span> area_m2 <span class="op">/</span> <span class="fl">10000.0</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Definindo fator de conversão de alqueire conforme a região</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> tipo_alqueire <span class="op">==</span> <span class="st">"baiano"</span>:</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        area_alq <span class="op">=</span> area_m2 <span class="op">/</span> <span class="fl">96800.0</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        label_alq <span class="op">=</span> <span class="st">"Alqueires Baianos (Tarefa dobrada)"</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>        area_alq <span class="op">=</span> area_m2 <span class="op">/</span> <span class="fl">24200.0</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        label_alq <span class="op">=</span> <span class="st">"Alqueires Paulistas"</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">60</span>)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  MEMORIAL DE CÁLCULO DE ÁREA - </span><span class="sc">{</span>nome_gleba<span class="sc">.</span>upper()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">60</span>)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Total de vértices demarcados : </span><span class="sc">{</span><span class="bu">len</span>(vertices_x)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Área em Projeção Plana (UTM) : </span><span class="sc">{</span>area_m2<span class="sc">:&gt;12.2f}</span><span class="ss"> m²"</span>)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Área em Hectares             : </span><span class="sc">{</span>area_ha<span class="sc">:&gt;12.4f}</span><span class="ss"> ha"</span>)</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>label_alq<span class="sc">:&lt;28}</span><span class="ss"> : </span><span class="sc">{</span>area_alq<span class="sc">:&gt;12.4f}</span><span class="ss"> alq"</span>)</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">60</span>)</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> area_m2, area_ha, area_alq</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Vértices UTM (fuso 24S, SIRGAS2000) de uma propriedade rural:</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>gleba_este  <span class="op">=</span> [<span class="fl">542100.5</span>, <span class="fl">542450.2</span>, <span class="fl">542600.0</span>, <span class="fl">542380.8</span>, <span class="fl">542050.0</span>]</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>gleba_norte <span class="op">=</span> [<span class="fl">8563200.0</span>, <span class="fl">8563450.0</span>, <span class="fl">8563100.5</span>, <span class="fl">8562800.2</span>, <span class="fl">8562950.0</span>]</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Executa a rotina modularizada:</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>area_m2, area_ha, area_alq <span class="op">=</span> relatorio_gleba(<span class="st">"Fazenda Boa Vista"</span>, gleba_este, gleba_norte, tipo_alqueire<span class="op">=</span><span class="st">"baiano"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="desafio-prático-da-aula-função-com-lista-de-tuplas-e-n" class="level4">
+<h4 class="anchored" data-anchor-id="desafio-prático-da-aula-função-com-lista-de-tuplas-e-n">🎯 Desafio Prático da Aula: Função com Lista de Tuplas <code>(E, N)</code></h4>
+<p>Na prática profissional e no PyQGIS, os vértices de feições poligonais frequentemente vêm formatados como uma <strong>única lista de tuplas/pares ordenados</strong>:<br>
+<code>vertices = [(x0, y0), (x1, y1), (x2, y2), ...]</code></p>
+<p>Escreva abaixo a função <code>area_shoelace_tuplas(poligono)</code> que receba essa lista de pares e retorne a área calculada.</p>
+<div id="code_desafio" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Gleba com 4 vértices formatados como lista de tuplas (E, N):</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>gleba_tuplas <span class="op">=</span> [</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">685100.0</span>, <span class="fl">7460200.0</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">685340.0</span>, <span class="fl">7460200.0</span>),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">685340.0</span>, <span class="fl">7459950.0</span>),</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">685100.0</span>, <span class="fl">7459950.0</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> area_shoelace_tuplas(poligono):</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Calcula a área a partir de uma lista de tuplas (X, Y)."""</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Dica: desempacote os vértices no laço com i e (i + 1) % n</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Escreva sua solução aqui:</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">pass</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Teste da sua função:</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="co"># resultado = area_shoelace_tuplas(gleba_tuplas)</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># print(f"Área calculada: {resultado:.2f} m²")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+</section>
+<section id="resumo-da-aula" class="level2">
+<h2 class="anchored" data-anchor-id="resumo-da-aula">📋 Resumo da Aula</h2>
+<p>Hoje transformamos nosso código em ferramentas computacionais modulares e reutilizáveis: - Vimos como a sintaxe <code>def ... return</code> organiza rotinas analíticas sem necessidade de duplicar fórmulas. - Aprendemos o uso de parâmetros opcionais com valores padrão. - Implementamos a <strong>Fórmula de Gauss / Shoelace</strong>, entendendo a indexação circular com <code>% n</code> para o fechamento automático da poligonal. - Estruturamos funções capazes de lidar tanto com listas separadas de <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> quanto com listas de tuplas de coordenadas.</p>
+<section id="próximos-passos-aula-6" class="level3">
+<h3 class="anchored" data-anchor-id="próximos-passos-aula-6">📚 Próximos Passos (Aula 6):</h3>
+<p>Na próxima aula, daremos um passo além nas estruturas de dados matriciais com <strong>Arrays e Álgebra Linear básica</strong>: como representar matrizes de rotação e translação para transformação 2D de coordenadas topográficas.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Copyright 2026, Mauro Alixandrini</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

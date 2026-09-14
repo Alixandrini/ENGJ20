@@ -4,4 +4,4 @@ title: "About"
 
 # Estamos trabalhando nisso ...
 
-![](img/trabalhando.jpg)
+![](img/trabalhando.webp)

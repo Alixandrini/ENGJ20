@@ -11,11 +11,11 @@ website:
         text: Programa
       - text: Bloco 1
         menu:
-        - href: logica_programacao_aula1.ipynb
+        - href: Aula 1/aula1.ipynb
           text: Aula 1
-        - href: estruturas_dados_cartografia_aula2.ipynb
+        - href: Aula 2/aula2.ipynb
           text: Aula 2
-        - href: Aula 3/aula_listas_python_cartografia_aula3.ipynb
+        - href: Aula 3/aula3.ipynb
           text: Aula 3  
         - href: Aula 4/aula4.ipynb
           text: Aula 4
@@ -52,13 +52,36 @@ website:
     contents:
       - href: index.qmd
         text: Programa do Curso
-      - href: logica_programacao_aula1.ipynb
-        text: Aula 1 - Lógica de Programação
-      - href: estruturas_dados_cartografia_aula2.ipynb
+      - href: Aula 1/aula1.ipynb
+        text: Bloco 1
+      - href: Aula 2/aula2.ipynb
         text: Aula 2 - Estruturas Básicas
-      - href: Aula 3/Aula_3_aplicando_listas.md
+      - href: Aula 3/aula3.ipynb
         text: Aula 3 - Utilizando Listas     
-    
+      - href: Aula 4/aula4.ipynb
+        text: Aula 4 - Laços de repetição
+      - href: Aula 5/Aula5.ipynb
+        text: Aula 5 - Criando Funções  
+      - href: Aula 6/aula6.ipynb
+        text: Aula 6 - Matrizes 
+      - href: Aula 7/Aula7.ipynb
+        text: Aula 7 - Manipulação de Arquivos
+      - href: Aula 8/Aula8_Laboratorio_Consolidacao.ipynb
+        text: Aula 8 - Laboratório
+      - text: Bloco 2 - Jogos
+        href: producao.qmd 
+      - text: Aula 10 - Desafio do Topógrafo
+        href: producao.qmd 
+      - text: Aula 11 - Batalha Naval Geográfica
+        href: producao.qmd
+      - text: Aula 12 - Calculadora Poligonal
+        href: producao.qmd 
+      - text: Bloco 3 - PyQGIS
+        href: producao.qmd
+      - text: Aula 14 - Análise Vetorial
+        href: producao.qmd 
+      - text: Aula 15 - Geoprocessamento
+        href: producao.qmd 
 
 format:
   html:

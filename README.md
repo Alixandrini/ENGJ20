@@ -1,4 +1,4 @@
-```markdown
+
 # 🗺️ Programação Aplicada à Engenharia Cartográfica e de Agrimensura (ENGJ20)
 
 [![Website](https://img.shields.io/badge/Website-Quarto-blue?style=flat&logo=quarto)](https://alixandrini.github.io/ENGJ20/)
@@ -10,25 +10,25 @@
 
 Este repositório reúne cadernos didáticos, códigos-fonte, desafios de programação e scripts de automação projetados especificamente para a resolução de problemas práticos da topografia, geodésia, fotogrametria e geoprocessamento.
 
----
+
 
 ## 🎯 Proposta Pedagógica
 
 Ao contrário das abordagens genéricas de introdução à programação, a disciplina adota um modelo 100% contextualizado no domínio geoespacial, dividido em três blocos complementares:
 
 
-```
+
 
 [Bloco 1: Fundamentos com Python] ➔ [Bloco 2: Jogos Cartográficos] ➔ [Bloco 3: Automação com PyQGIS]
 (Google Colab / Jupyter)             (VS Code + CLI / Terminal)           (Console & Editor do QGIS)
 
-```
+
 
 1. **Fundamentos de Lógica e Estruturas de Dados:** Aprendizado de variáveis, condicionais, listas, laços, funções, matrizes e manipulação de arquivos através de problemas clássicos (conversão sexagesimal, azimute/distância, área por Gauss e cadernetas de nivelamento).
 2. **Jogos Cartográficos e Scripts Estruturados:** Construção de interfaces de linha de comando (CLI) interativas, desafios geoespaciais em texto (batalha naval UTM, simuladores de nivelamento) e ajuste poligonal.
 3. **Automação Espacial com PyQGIS:** Criação de camadas em memória, manipulação programática de feições, geoprocessamento em lote e geração automatizada de pranchas e layouts cartográficos em PDF.
 
----
+
 
 ## 🧭 Estrutura do Programa
 
@@ -51,7 +51,6 @@ Ao contrário das abordagens genéricas de introdução à programação, a disc
 | **03** | **15** | Geoprocessamento em Lote | Reprojeção em lote de Shapefiles para GeoPackage | QGIS |
 | **03** | **16** | Automação de Impressão | Gerador em lote de cadernos de plantas em PDF | QGIS |
 
----
 
 ## 🚀 Como Utilizar este Repositório
 
@@ -86,7 +85,7 @@ Para os códigos das Aulas 13 a 16:
 2. Pressione `Ctrl + Alt + P` para abrir o **Console Python**.
 3. Abra o **Editor de Código** integrado, carregue o script `.py` correspondente e clique no botão **Executar**.
 
----
+
 
 ## 🛠️ Tecnologias e Bibliotecas
 
@@ -95,7 +94,6 @@ Para os códigos das Aulas 13 a 16:
 * **SIG e Automação Espacial:** QGIS (`qgis.core`, `qgis.gui`, `processing`)
 * **Documentação e Publicação:** Quarto CLI, Markdown, Jupyter Notebooks
 
----
 
 ## 👨‍🏫 Docente Responsável
 
@@ -104,11 +102,9 @@ Para os códigos das Aulas 13 a 16:
 * Escola Politécnica — Universidade Federal da Bahia (UFBA)
 * Página da disciplina: [alixandrini.github.io/ENGJ20](https://alixandrini.github.io/ENGJ20/)
 
----
+
 
 ## 📄 Licença
 
 Este projeto está sob a licença [MIT](https://www.google.com/search?q=LICENSE) — sinta-se livre para utilizar, adaptar e distribuir o material para fins educacionais e profissionais, mantendo a atribuição original.
 
-```
-```

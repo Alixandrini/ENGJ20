@@ -30,11 +30,11 @@ website:
       - text: Bloco 2
         menu:
         - text: Aula 9
-          href: producao.qmd 
+          href: Aula 9/Aula_9.qmd 
         - text: Aula 10
-          href: producao.qmd 
+          href: Aula 10/Aula_10.ipynb
         - text: Aula 11
-          href: producao.qmd
+          href: Aula 11/Aula_11.ipynb
         - text: Aula 12
           href: producao.qmd 
       - text: Bloco 3
@@ -52,8 +52,10 @@ website:
     contents:
       - href: index.qmd
         text: Programa do Curso
+      - section: "Bloco 1"
+        contents:
       - href: Aula 1/aula1.ipynb
-        text: Bloco 1
+        text: Aula 1 - Variáveis em Python
       - href: Aula 2/aula2.ipynb
         text: Aula 2 - Estruturas Básicas
       - href: Aula 3/aula3.ipynb
@@ -68,15 +70,19 @@ website:
         text: Aula 7 - Manipulação de Arquivos
       - href: Aula 8/Aula8_Laboratorio_Consolidacao.ipynb
         text: Aula 8 - Laboratório
-      - text: Bloco 2 - Jogos
-        href: producao.qmd 
+      - section: "Bloco 2"
+        contents:  
+      - text: Aula 9 - Quiz Cartográfico
+        href: Aula 9/Aula_9.qmd 
       - text: Aula 10 - Desafio do Topógrafo
-        href: producao.qmd 
+        href: Aula 10/Aula_10.ipynb
       - text: Aula 11 - Batalha Naval Geográfica
-        href: producao.qmd
+        href: Aula 11/Aula_11.ipynb
       - text: Aula 12 - Calculadora Poligonal
         href: producao.qmd 
-      - text: Bloco 3 - PyQGIS
+      - section: "Bloco 03"
+        contents:
+      - text: Aula 13 - PyQGIS
         href: producao.qmd
       - text: Aula 14 - Análise Vetorial
         href: producao.qmd 

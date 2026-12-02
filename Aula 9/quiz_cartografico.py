@@ -1,3 +1,12 @@
+# %% [markdown]
+# ---
+# title: Quiz Cartográfico
+# author: Mauro Alixandrini
+# date: 05/10/2026
+# ---
+
+# %%
+#| echo: false
 """
 ===============================================================================
 COMPONENTE CURRICULAR: ENGJ20 - Programação Aplicada

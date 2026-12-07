@@ -36,15 +36,17 @@ website:
         - text: Aula 11
           href: Aula 11/Aula_11.ipynb
         - text: Aula 12
-          href: producao.qmd 
+          href: Aula 12/Aula_12.ipynb
       - text: Bloco 3
         menu: 
         - text: Aula 13
-          href: producao.qmd
+          href: Aula 13/Aula_13.ipynb
         - text: Aula 14
-          href: producao.qmd 
+          href: Aula 14/Aula_14.ipynb
         - text: Aula 15
-          href: producao.qmd 
+          href: Aula 15/Aula_15.ipynb
+        - text: Aula 16
+          href: Aula 16/Aula_16.ipynb
       - href: about.qmd
         text: Sobre 
   sidebar:
@@ -78,16 +80,18 @@ website:
         href: Aula 10/Aula_10.ipynb
       - text: Aula 11 - Batalha Naval Geográfica
         href: Aula 11/Aula_11.ipynb
-      - text: Aula 12 - Calculadora Poligonal
-        href: producao.qmd 
+      - text: Aula 12 - Atividade Avaliativa
+        href: Aula 12/Aula_12.ipynb 
       - section: "Bloco 03"
         contents:
       - text: Aula 13 - PyQGIS
-        href: producao.qmd
+        href: Aula 13/Aula_13.ipynb
       - text: Aula 14 - Análise Vetorial
-        href: producao.qmd 
+        href: Aula 14/Aula_14.ipynb
       - text: Aula 15 - Geoprocessamento
-        href: producao.qmd 
+        href: Aula 15/Aula_15.ipynb
+      - text: Aula 16 - Automação de Layouts
+        href: Aula 16/Aula_16.ipynb
 
 format:
   html:

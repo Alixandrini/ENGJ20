@@ -30,7 +30,7 @@ website:
       - text: Bloco 2
         menu:
         - text: Aula 9
-          href: Aula 9/Aula_9.qmd 
+          href: Aula 9/Aula_9.ipynb
         - text: Aula 10
           href: Aula 10/Aula_10.ipynb
         - text: Aula 11
@@ -75,7 +75,7 @@ website:
       - section: "Bloco 2"
         contents:  
       - text: Aula 9 - Quiz Cartográfico
-        href: Aula 9/Aula_9.qmd 
+        href: Aula 9/Aula_9.ipynb
       - text: Aula 10 - Desafio do Topógrafo
         href: Aula 10/Aula_10.ipynb
       - text: Aula 11 - Batalha Naval Geográfica

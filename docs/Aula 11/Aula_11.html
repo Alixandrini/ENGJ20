@@ -207,7 +207,7 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-bloco-2">    
         <li>
-    <a class="dropdown-item" href="../Aula 9/Aula_9.html">
+    <a class="dropdown-item" href="../Aula 9/Aula_9.qmd">
  <span class="dropdown-text">Aula 9</span></a>
   </li>  
         <li>
@@ -344,7 +344,7 @@ window.Quarto = {
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Aula 9/Aula_9.html" class="sidebar-item-text sidebar-link">
+  <a href="../Aula 9/Aula_9.qmd" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Aula 9 - Quiz Cartográfico</span></a>
   </div>
 </li>
@@ -470,7 +470,7 @@ window.Quarto = {
 <ol type="1">
 <li><p>Renderização de Grades Matriciais em Modo Texto (25 min): Representação de uma quadrícula da Carta Topográfica do IBGE (<span class="math inline">\(10 \times 10\)</span> células de <span class="math inline">\(1\text{ km} \times 1\text{ km}\)</span>). Conversão de índices matriciais [linha][coluna] para quilômetros de coordenadas UTM reais (<span class="math inline">\(E, N\)</span>).</p></li>
 <li><p>Detecção de Colisão Espacial 2D e Zonas de Tolerância (25 min): Verificação de alvos por coordenadas métricas exatas ou por “quase acerto” (raio de tolerância / buffer de proximidade euclidiana ao redor do alvo).</p></li>
-<li><p>Modularização de Pacotes em Python (20 min): Divisão arquitetural do projeto em dois arquivos separados: grade.py (motor de visualização e conversão de coordenadas) e batalha_utm.py (mecânica do jogo, regras, pontuação e laço principal).</p></li>
+<li><p>Modularização de Pacotes em Python (20 min): Divisão arquitetural do projeto em dois arquivos separados: <code>grade.py</code> (motor de visualização e conversão de coordenadas) e <code>batalha_utm.py</code> (mecânica do jogo, regras, pontuação e laço principal).</p></li>
 <li><p>Execução Prática e Competição de Equipes (30 min): Desafio prático no terminal para localizar marcos geodésicos e parcelas territoriais com base em azimutes de aproximação e quadrículas cartográficas.</p></li>
 </ol>
 </section>
@@ -603,7 +603,7 @@ window.Quarto = {
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> grade <span class="im">import</span> GradeCartograficaUTM</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> obter_coordenada_munição(grade):</span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Lê as coordenadas UTM do tiro com validação de formato e limites."""</span></span>
@@ -701,7 +701,7 @@ window.Quarto = {
 <span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a>            alvos_encontrados <span class="op">+=</span> <span class="dv">1</span></span>
 <span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a>            score <span class="op">+=</span> <span class="dv">100</span></span>
 <span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span> <span class="op">+</span> <span class="st">"*"</span> <span class="op">*</span> <span class="dv">72</span>)</span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f" [ALVO CONFIRMADO!] O impacto atingiu diretamente:"</span>)</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">" [ALVO CONFIRMADO!] O impacto atingiu diretamente:"</span>)</span>
 <span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f" &gt;&gt; </span><span class="sc">{</span>alvo_atingido[<span class="st">'nome'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f" &gt;&gt; Coordenadas do Disparo: E=</span><span class="sc">{</span>este_tiro<span class="sc">:.1f}</span><span class="ss"> m, N=</span><span class="sc">{</span>norte_tiro<span class="sc">:.1f}</span><span class="ss"> m (+100 Pontos)"</span>)</span>
 <span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">"*"</span> <span class="op">*</span> <span class="dv">72</span>)</span>
